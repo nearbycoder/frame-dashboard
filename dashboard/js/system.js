@@ -22,28 +22,58 @@
 
   // ------------------------------------------------------------ display settings
   var FESTIVE_OPTIONS = [
-    { id: 'harvest', name: 'Harvest Gold', sub: 'Pumpkin, wheat & chestnut', swatches: ['#3B2010', '#C2531A', '#D19122'] },
-    { id: 'cranberry', name: 'Cranberry Cider', sub: 'Mulled berry & spiced amber', swatches: ['#54171D', '#9E2430', '#C98824'] },
-    { id: 'autumn', name: 'Autumn Sage', sub: 'Woodland sage & maple rust', swatches: ['#263626', '#B8521E', '#C49328'] },
+    { id: 'evergreen', name: 'Evergreen', sub: 'Pine, holly & gold', swatches: ['#123124', '#C2252B', '#C98E24'] },
+    { id: 'hearth', name: 'Santa’s Hearth', sub: 'Cranberry & fireplace', swatches: ['#5B141B', '#B31F26', '#E39324'] },
+    { id: 'frost', name: 'Winter Frost', sub: 'Midnight snow & berry', swatches: ['#132A42', '#3A8BC7', '#C93040'] },
     { id: 'classic', name: 'Classic', sub: 'Neutral year-round', swatches: ['#F2EEE6', '#17191D', '#7A756B'] }
   ];
   App.openDisplaySettings = function () {
+    var S = App.santa;
     App.sheet('<div class="sheet-pad"><div class="label">Display</div><h2 class="serif sheet-h">Display settings</h2>' +
       '<div class="display-modes">' +
       '<button data-mode="day" aria-pressed="' + (App.theme === 'light') + '" class="' + (App.theme === 'light' ? 'is-on' : '') + '">Light</button>' +
       '<button data-mode="dark" aria-pressed="' + (App.theme === 'dark') + '" class="' + (App.theme === 'dark' ? 'is-on' : '') + '">Dark</button>' +
       '<button data-mode="ambient">Ambient</button><button data-mode="night">Night</button></div>' +
-      '<div class="label display-section-label">Thanksgiving theme</div>' +
+      '<div class="label display-section-label">Christmas theme</div>' +
       '<div class="festive-modes">' + FESTIVE_OPTIONS.map(function (opt) {
         var on = App.festive === opt.id;
         return '<button data-festive="' + opt.id + '" aria-pressed="' + on + '" class="' + (on ? 'is-on' : '') + '">' +
           '<span class="festive-mode-top"><b>' + opt.name + '</b><span class="festive-swatches">' +
           opt.swatches.map(function (hex) { return '<i style="background:' + hex + '"></i>'; }).join('') +
           '</span></span><small>' + opt.sub + '</small></button>';
-      }).join('') + '</div></div>', {
+      }).join('') + '</div>' +
+      (S ? '<div class="label display-section-label">Santa magic</div>' +
+        '<div class="santa-controls">' +
+        '<button data-santa-send>Send Santa now!</button>' +
+        '<button data-santa-visits aria-pressed="' + S.visits + '" class="' + (S.visits ? 'is-on' : '') + '">Santa visits: ' + (S.visits ? 'On' : 'Off') + '</button>' +
+        '<button data-santa-sound aria-pressed="' + S.sound + '" class="' + (S.sound ? 'is-on' : '') + '">Jingle bells: ' + (S.sound ? 'On' : 'Muted') + '</button>' +
+        '</div>' : '') + '</div>', {
       cls: 'sheet--display', onMount: function (sheet, close) {
         sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-modal', 'true'); sheet.setAttribute('aria-label', 'Display settings');
         sheet.addEventListener('click', function (e) {
+          var send = e.target.closest('[data-santa-send]');
+          if (send && S) {
+            if (App.festive === 'classic') App.setFestive('evergreen');
+            close();
+            S.visit('sleigh');
+            return;
+          }
+          var visitsBtn = e.target.closest('[data-santa-visits]');
+          if (visitsBtn && S) {
+            S.setVisits(!S.visits);
+            visitsBtn.classList.toggle('is-on', S.visits);
+            visitsBtn.setAttribute('aria-pressed', String(S.visits));
+            visitsBtn.textContent = 'Santa visits: ' + (S.visits ? 'On' : 'Off');
+            return;
+          }
+          var soundBtn = e.target.closest('[data-santa-sound]');
+          if (soundBtn && S) {
+            S.setSound(!S.sound);
+            soundBtn.classList.toggle('is-on', S.sound);
+            soundBtn.setAttribute('aria-pressed', String(S.sound));
+            soundBtn.textContent = 'Jingle bells: ' + (S.sound ? 'On' : 'Muted');
+            return;
+          }
           var f = e.target.closest('[data-festive]');
           if (f) {
             App.setFestive(f.dataset.festive);

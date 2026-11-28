@@ -1,0 +1,645 @@
+/* Magical Christmas themes with illustrated Santa, sleigh flyover, reindeer, tree,
+   snowman, gifts, jingle bells, holly & snowfall.
+   Target: Android WebView 106 (cssTarget chrome61) — no CSS nesting, no color-mix(),
+   no oklch(), no dvh, no 4/8-digit hex colors.
+   Product photos, family photos, and live light swatches remain unstyled. */
+
+/* Shared illustrated Christmas top garland: pine bough, fairy lights, jingle bells, candy cane, holly & ornaments */
+:root[data-festive="evergreen"],
+:root[data-festive="hearth"],
+:root[data-festive="frost"] {
+  --festive-garland: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='36' viewBox='0 0 320 36'%3E%3Cpath d='M0 5 Q80 22 160 8 Q240 22 320 5' fill='none' stroke='%23185C3A' stroke-width='5' stroke-linecap='round' stroke-opacity='0.88'/%3E%3Cpath d='M0 5 Q80 22 160 8 Q240 22 320 5' fill='none' stroke='%232B8756' stroke-width='2' stroke-dasharray='4 5' stroke-linecap='round'/%3E%3Ccircle cx='46' cy='16' r='5.5' fill='%23F6C442' fill-opacity='0.3'/%3E%3Ccircle cx='46' cy='16' r='3' fill='%23FAD463'/%3E%3Ccircle cx='122' cy='15' r='5.5' fill='%23EE4248' fill-opacity='0.28'/%3E%3Ccircle cx='122' cy='15' r='3' fill='%23E53238'/%3E%3Ccircle cx='198' cy='15' r='5.5' fill='%2356B8F5' fill-opacity='0.28'/%3E%3Ccircle cx='198' cy='15' r='3' fill='%2356B8F5'/%3E%3Ccircle cx='274' cy='16' r='5.5' fill='%23F6C442' fill-opacity='0.3'/%3E%3Ccircle cx='274' cy='16' r='3' fill='%23FAD463'/%3E%3Cg transform='translate(14 8)'%3E%3Cpath d='M10 8c-7-4-12-1-12 4 5 2 9 1 12-4z' fill='%231E7546' stroke='%230D3D22' stroke-width='1'/%3E%3Cpath d='M10 8c7-4 12-1 12 4-5 2-9 1-12-4z' fill='%231E7546' stroke='%230D3D22' stroke-width='1'/%3E%3Ccircle cx='7.5' cy='10' r='2.6' fill='%23D4242A'/%3E%3Ccircle cx='12.5' cy='10' r='2.6' fill='%23D4242A'/%3E%3Ccircle cx='10' cy='13.5' r='2.6' fill='%23E6353B'/%3E%3C/g%3E%3Cg transform='translate(72 12)'%3E%3Crect x='6' y='0' width='4' height='3' rx='1' fill='%23D9A326'/%3E%3Ccircle cx='8' cy='11' r='8.2' fill='%23D4242A' stroke='%23781115' stroke-width='1.3'/%3E%3Cpath d='M1 11h14' stroke='%23F6C442' stroke-width='2.2'/%3E%3Ccircle cx='5.5' cy='8' r='1.6' fill='%23FFFDF8' fill-opacity='0.75'/%3E%3C/g%3E%3Cg transform='translate(145 7)'%3E%3Cpath d='M9 11c-5 0-8 5-8 11l-2 2h18l-2-2c0-6-3-11-6-11z' fill='%23F4C040' stroke='%238F610A' stroke-width='1.2'/%3E%3Cpath d='M21 11c-3 0-6 5-6 11l-2 2h18l-2-2c0-6-3-11-8-11z' fill='%23F8CD56' stroke='%238F610A' stroke-width='1.2'/%3E%3Cpath d='M15 8c-5-5-10-3-9 1 1 3 5 3 9-1zM15 8c5-5 10-3 9 1-1 3-5 3-9-1z' fill='%23D4242A' stroke='%23781115' stroke-width='1'/%3E%3Ccircle cx='15' cy='8' r='2.2' fill='%23E6353B'/%3E%3C/g%3E%3Cg transform='translate(226 11) rotate(14)'%3E%3Cpath d='M5 20V6a4.5 4.5 0 0 1 9 0v2' stroke='%2399191E' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M5 20V6a4.5 4.5 0 0 1 9 0v2' stroke='%23FFFDF8' stroke-width='4.2' stroke-linecap='round'/%3E%3Cpath d='M5 20V6a4.5 4.5 0 0 1 9 0v2' stroke='%23D4242A' stroke-width='4.2' stroke-dasharray='3.5 3.5' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(286 10)'%3E%3Cpath d='M10 0l2.5 5.4 5.8.8-4.2 4 1 5.8-5.1-2.8-5.1 2.8 1-5.8-4.2-4 5.8-.8z' fill='%23F6C442' stroke='%2399690A' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/g%3E%3C/svg%3E");
+  --festive-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg opacity='0.22'%3E%3Cg transform='translate(24 24)' stroke='%233A7CA8' stroke-width='1.8' fill='none' stroke-linecap='round'%3E%3Cpath d='M14 2v24M2 14h24M5.5 5.5l17 17M22.5 5.5l-17 17M11 5l3 3 3-3M11 23l3-3 3 3M5 11l3 3-3 3M23 11l-3 3 3 3'/%3E%3C/g%3E%3Cg transform='translate(158 30)'%3E%3Cpath d='M12 10c-8-5-14-1-13 5 6 2 10 1 13-5z' fill='%231E7546'/%3E%3Cpath d='M12 10c8-5 14-1 13 5-6 2-10 1-13-5z' fill='%231E7546'/%3E%3Ccircle cx='9.5' cy='12.5' r='3' fill='%23C9242B'/%3E%3Ccircle cx='14.5' cy='12.5' r='3' fill='%23C9242B'/%3E%3Ccircle cx='12' cy='16' r='3' fill='%23DF333A'/%3E%3C/g%3E%3Cg transform='translate(184 154) rotate(18)'%3E%3Cpath d='M6 26V7a5 5 0 0 1 10 0v3' stroke='%23C9242B' stroke-width='4.2' stroke-dasharray='4 4' stroke-linecap='round' fill='none'/%3E%3C/g%3E%3Cg transform='translate(54 162)' stroke='%23C99324' stroke-width='1.8' fill='none' stroke-linecap='round'%3E%3Cpath d='M14 2v24M2 14h24M5.5 5.5l17 17M22.5 5.5l-17 17M11 5l3 3 3-3M11 23l3-3 3 3'/%3E%3C/g%3E%3Cg transform='translate(114 106)' fill='%23D9A026'%3E%3Cpath d='M10 0l2.4 5.6 5.6 2.4-5.6 2.4L10 16l-2.4-5.6L2 8l5.6-2.4z'/%3E%3C/g%3E%3Ccircle cx='226' cy='96' r='3' fill='%233A7CA8'/%3E%3Ccircle cx='34' cy='116' r='2.6' fill='%23C99324'/%3E%3Ccircle cx='144' cy='218' r='3' fill='%233A7CA8'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+:root[data-theme="dark"][data-festive="evergreen"],
+:root[data-theme="dark"][data-festive="hearth"],
+:root[data-theme="dark"][data-festive="frost"] {
+  --festive-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg opacity='0.24'%3E%3Cg transform='translate(24 24)' stroke='%23B8DCFA' stroke-width='1.8' fill='none' stroke-linecap='round'%3E%3Cpath d='M14 2v24M2 14h24M5.5 5.5l17 17M22.5 5.5l-17 17M11 5l3 3 3-3M11 23l3-3 3 3M5 11l3 3-3 3M23 11l-3 3 3 3'/%3E%3C/g%3E%3Cg transform='translate(158 30)'%3E%3Cpath d='M12 10c-8-5-14-1-13 5 6 2 10 1 13-5z' fill='%233AA86B'/%3E%3Cpath d='M12 10c8-5 14-1 13 5-6 2-10 1-13-5z' fill='%233AA86B'/%3E%3Ccircle cx='9.5' cy='12.5' r='3' fill='%23EE4B52'/%3E%3Ccircle cx='14.5' cy='12.5' r='3' fill='%23EE4B52'/%3E%3Ccircle cx='12' cy='16' r='3' fill='%23FF6066'/%3E%3C/g%3E%3Cg transform='translate(184 154) rotate(18)'%3E%3Cpath d='M6 26V7a5 5 0 0 1 10 0v3' stroke='%23F2575D' stroke-width='4.2' stroke-dasharray='4 4' stroke-linecap='round' fill='none'/%3E%3C/g%3E%3Cg transform='translate(54 162)' stroke='%23F5CE6B' stroke-width='1.8' fill='none' stroke-linecap='round'%3E%3Cpath d='M14 2v24M2 14h24M5.5 5.5l17 17M22.5 5.5l-17 17M11 5l3 3 3-3M11 23l3-3 3 3'/%3E%3C/g%3E%3Cg transform='translate(114 106)' fill='%23F5CE6B'%3E%3Cpath d='M10 0l2.4 5.6 5.6 2.4-5.6 2.4L10 16l-2.4-5.6L2 8l5.6-2.4z'/%3E%3C/g%3E%3Ccircle cx='226' cy='96' r='3' fill='%23FFFFFF'/%3E%3Ccircle cx='34' cy='116' r='2.6' fill='%23F5CE6B'/%3E%3Ccircle cx='144' cy='218' r='3' fill='%23FFFFFF'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ================================================================
+   Theme 1: Evergreen & Holly (Default)
+   ================================================================ */
+:root[data-festive="evergreen"] {
+  --paper: #F6F1E6;
+  --paper-2: #E8E0CE;
+  --card: #FFFDF8;
+  --ink: #133124;
+  --ink-rgb: 19 49 36;
+  --ink-2: #2D5140;
+  --mute: #617467;
+  --line: #D5C8AE;
+  --ok: #1D7A4E;
+
+  --festive-accent: #C2252B;
+  --festive-accent-2: #1A6340;
+  --festive-gold: #C98E24;
+  --festive-glow: #F9E2AE;
+  --festive-rail: #123124;
+  --festive-rail-ink: #F2EAD9;
+  --festive-rail-mute: #9EB5A6;
+  --festive-rail-hover: #1B4433;
+  --festive-pill-bg: #F6E6C9;
+  --festive-pill-ink: #8E1B20;
+  --festive-pill-border: #DEC28B;
+  --festive-banner-bg: #F3CA6E;
+  --festive-banner-ink: #1C2B22;
+}
+
+:root[data-theme="dark"][data-festive="evergreen"] {
+  --paper: #0E1B15;
+  --paper-2: #1B3126;
+  --card: #15271F;
+  --ink: #F6EFE2;
+  --ink-rgb: 246 239 226;
+  --ink-2: #D8CEBC;
+  --mute: #9BB0A1;
+  --line: #2E4D3E;
+  --ok: #4AD098;
+  --c-ink: #0E1B15;
+
+  --festive-accent: #DF464B;
+  --festive-accent-2: #3FA675;
+  --festive-gold: #E6B44C;
+  --festive-glow: #5E441A;
+  --festive-rail: #09130E;
+  --festive-rail-ink: #F2EAD9;
+  --festive-rail-mute: #8BA394;
+  --festive-rail-hover: #15281F;
+  --festive-pill-bg: #263E31;
+  --festive-pill-ink: #F5CE72;
+  --festive-pill-border: #4A6A57;
+  --festive-banner-bg: #E6B44C;
+  --festive-banner-ink: #122119;
+}
+
+/* ================================================================
+   Theme 2: Santa's Hearth (Cranberry, Gingerbread & Fireplace Gold)
+   ================================================================ */
+:root[data-festive="hearth"] {
+  --paper: #F7EFE4;
+  --paper-2: #EBDDC9;
+  --card: #FFFBF4;
+  --ink: #47151B;
+  --ink-rgb: 71 21 27;
+  --ink-2: #6B2D32;
+  --mute: #88645C;
+  --line: #DEC9B1;
+  --ok: #1E744B;
+
+  --festive-accent: #B31F26;
+  --festive-accent-2: #22603C;
+  --festive-gold: #C67E18;
+  --festive-glow: #FAD99E;
+  --festive-rail: #5B141B;
+  --festive-rail-ink: #FAF0E2;
+  --festive-rail-mute: #D4ACA4;
+  --festive-rail-hover: #731C24;
+  --festive-pill-bg: #F6E2C5;
+  --festive-pill-ink: #8C191F;
+  --festive-pill-border: #E0BA84;
+  --festive-banner-bg: #F2C162;
+  --festive-banner-ink: #381115;
+}
+
+:root[data-theme="dark"][data-festive="hearth"] {
+  --paper: #1B0F10;
+  --paper-2: #331B1E;
+  --card: #261416;
+  --ink: #FAF0E2;
+  --ink-rgb: 250 240 226;
+  --ink-2: #E0C9B5;
+  --mute: #B59287;
+  --line: #542C31;
+  --ok: #4CC788;
+  --c-ink: #1B0F10;
+
+  --festive-accent: #E24848;
+  --festive-accent-2: #48A872;
+  --festive-gold: #F0B94E;
+  --festive-glow: #66421A;
+  --festive-rail: #120809;
+  --festive-rail-ink: #FAF0E2;
+  --festive-rail-mute: #AE887E;
+  --festive-rail-hover: #2B1316;
+  --festive-pill-bg: #3D1F23;
+  --festive-pill-ink: #F7CB6E;
+  --festive-pill-border: #6B3C3E;
+  --festive-banner-bg: #F0B94E;
+  --festive-banner-ink: #240E10;
+}
+
+/* ================================================================
+   Theme 3: Winter Frost (Snowfall, Midnight Pine & Silver Gold)
+   ================================================================ */
+:root[data-festive="frost"] {
+  --paper: #EEF3F8;
+  --paper-2: #DCE7F2;
+  --card: #FAFDFF;
+  --ink: #132A42;
+  --ink-rgb: 19 42 66;
+  --ink-2: #2D4E6E;
+  --mute: #617B94;
+  --line: #C2D4E6;
+  --ok: #197D6A;
+
+  --festive-accent: #C22A38;
+  --festive-accent-2: #1E639B;
+  --festive-gold: #B98C2E;
+  --festive-glow: #CDE4FA;
+  --festive-rail: #132A42;
+  --festive-rail-ink: #EAF3FC;
+  --festive-rail-mute: #99B4CF;
+  --festive-rail-hover: #1D3B5B;
+  --festive-pill-bg: #E1EDF8;
+  --festive-pill-ink: #174775;
+  --festive-pill-border: #B3CEE8;
+  --festive-banner-bg: #F1CB75;
+  --festive-banner-ink: #13253A;
+}
+
+:root[data-theme="dark"][data-festive="frost"] {
+  --paper: #0C1522;
+  --paper-2: #1A2D45;
+  --card: #132236;
+  --ink: #EEF5FC;
+  --ink-rgb: 238 245 252;
+  --ink-2: #C7D9EC;
+  --mute: #8AA5C2;
+  --line: #2C4768;
+  --ok: #4AD0B4;
+  --c-ink: #0C1522;
+
+  --festive-accent: #E65563;
+  --festive-accent-2: #63B0F0;
+  --festive-gold: #F0C766;
+  --festive-glow: #234970;
+  --festive-rail: #08101A;
+  --festive-rail-ink: #EBF4FC;
+  --festive-rail-mute: #829DBB;
+  --festive-rail-hover: #132338;
+  --festive-pill-bg: #1B3350;
+  --festive-pill-ink: #9DD0FA;
+  --festive-pill-border: #3B5F88;
+  --festive-banner-bg: #F0C766;
+  --festive-banner-ink: #0D1A2B;
+}
+
+/* ================================================================
+   Shared Festive Layout & Illustrated Artwork
+   ================================================================ */
+.festive-garland { display: none; }
+.festive-countdown { display: none; }
+.festive-clock-hero { display: none; }
+.festive-card-art { display: none; }
+.amb-festive { display: none; }
+
+[data-festive]:not([data-festive="classic"]) .views::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  background-image: var(--festive-pattern);
+  background-repeat: repeat;
+  pointer-events: none;
+  z-index: 0;
+}
+
+[data-festive]:not([data-festive="classic"]) .festive-garland {
+  display: block;
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 36px;
+  background-image: var(--festive-garland);
+  background-repeat: repeat-x;
+  background-position: top center;
+  pointer-events: none;
+  z-index: 35;
+}
+
+[data-festive]:not([data-festive="classic"]) .stage.is-bleed-view .festive-garland,
+[data-festive]:not([data-festive="classic"]) .stage[data-mode="ambient"] .festive-garland,
+[data-festive]:not([data-festive="classic"]) .stage[data-mode="night"] .festive-garland {
+  display: none;
+}
+
+[data-festive]:not([data-festive="classic"]) .view:not(.view--bleed) {
+  padding-top: 44px;
+}
+
+/* Festive navigation rail */
+[data-festive]:not([data-festive="classic"]) .rail {
+  background: var(--festive-rail);
+  border-right: 2px solid var(--festive-gold);
+}
+[data-festive]:not([data-festive="classic"]) .rail-item {
+  color: var(--festive-rail-ink);
+}
+[data-festive]:not([data-festive="classic"]) .rail-item:active {
+  background: var(--festive-rail-hover);
+}
+[data-festive]:not([data-festive="classic"]) .rail-item.is-active {
+  background: var(--festive-accent);
+  color: #FFFDF8;
+  box-shadow: inset 4px 0 0 var(--festive-gold);
+}
+[data-festive]:not([data-festive="classic"]) .rail-item.is-active:active {
+  background: var(--festive-accent);
+}
+[data-festive]:not([data-festive="classic"]) .rail-clock {
+  color: var(--festive-rail-ink);
+  border-top: 1px solid rgba(255, 255, 255, .14);
+}
+[data-festive]:not([data-festive="classic"]) .rail-clock.is-holding {
+  background: var(--festive-rail-hover);
+}
+[data-festive]:not([data-festive="classic"]) .rail-clock span {
+  color: var(--festive-gold);
+}
+[data-festive]:not([data-festive="classic"]) .update-dot {
+  background: var(--festive-gold);
+  box-shadow: 0 0 0 2px var(--festive-rail);
+}
+
+/* Home clock, hero Santa & Tree illustration, countdown badge, and weather divider */
+[data-festive]:not([data-festive="classic"]) .live-home {
+  grid-template-rows: 232px 1fr;
+}
+[data-festive]:not([data-festive="classic"]) .h-clock {
+  position: relative;
+  border-bottom: 3px solid var(--festive-accent);
+}
+[data-festive]:not([data-festive="classic"]) .h-time {
+  font-size: 138px;
+}
+[data-festive]:not([data-festive="classic"]) .h-clock .h-date,
+[data-festive]:not([data-festive="classic"]) .h-clock .live-note {
+  padding-right: 232px;
+}
+[data-festive]:not([data-festive="classic"]) .festive-clock-hero {
+  display: block;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 0;
+  z-index: 2;
+  cursor: pointer;
+}
+[data-festive]:not([data-festive="classic"]) .festive-clock-hero:active {
+  transform: scale(.96);
+}
+[data-festive]:not([data-festive="classic"]) .festive-hero-svg {
+  display: block;
+}
+[data-festive]:not([data-festive="classic"]) .live-home-weather {
+  border-bottom: 3px solid var(--festive-accent);
+}
+[data-festive]:not([data-festive="classic"]) .h-ampm {
+  color: var(--festive-accent);
+}
+[data-festive]:not([data-festive="classic"]) .h-date {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+[data-festive]:not([data-festive="classic"]) .h-date b {
+  margin-right: 0;
+}
+[data-festive]:not([data-festive="classic"]) .festive-countdown {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 12px 4px 8px;
+  border-radius: 999px;
+  background: var(--festive-pill-bg);
+  color: var(--festive-pill-ink);
+  border: 1px solid var(--festive-pill-border);
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 800;
+  font-stretch: 80%;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+/* Cards & Home overview illustrated corner accents */
+[data-festive]:not([data-festive="classic"]) .card {
+  border: 1px solid var(--line);
+}
+[data-festive]:not([data-festive="classic"]) .live-home-overview .card {
+  padding-right: 108px;
+  overflow: hidden;
+}
+[data-festive]:not([data-festive="classic"]) .festive-card-art {
+  display: block;
+  position: absolute;
+  right: 14px;
+  bottom: 10px;
+  pointer-events: none;
+}
+[data-festive]:not([data-festive="classic"]) .live-home-overview .card:nth-child(1) {
+  border-left: 5px solid var(--festive-accent);
+}
+[data-festive]:not([data-festive="classic"]) .live-home-overview .card:nth-child(2) {
+  border-left: 5px solid var(--festive-accent-2);
+}
+[data-festive]:not([data-festive="classic"]) .live-home-overview .card:nth-child(3) {
+  border-left: 5px solid var(--festive-gold);
+}
+[data-festive]:not([data-festive="classic"]) .live-home-overview .card .label {
+  color: var(--festive-accent-2);
+}
+[data-festive]:not([data-festive="classic"]) .live-home-overview .card:nth-child(1) .label {
+  color: var(--festive-accent);
+}
+
+/* Buttons, chips, segments, calendar week */
+[data-festive]:not([data-festive="classic"]) .btn {
+  border-color: var(--ink);
+}
+[data-festive]:not([data-festive="classic"]) .btn--solid {
+  background: var(--festive-accent);
+  border-color: var(--festive-accent);
+  color: #FFFDF8;
+}
+[data-festive]:not([data-festive="classic"]) .seg button.is-on,
+[data-festive]:not([data-festive="classic"]) .chip.is-on,
+[data-festive]:not([data-festive="classic"]) .live-week button.is-on,
+[data-festive]:not([data-festive="classic"]) .live-shopping-check.is-done,
+[data-festive]:not([data-festive="classic"]) .s-tile.is-on,
+[data-festive]:not([data-festive="classic"]) .display-modes button.is-on,
+[data-festive]:not([data-festive="classic"]) .festive-modes button.is-on,
+[data-festive]:not([data-festive="classic"]) .santa-controls button.is-on {
+  background: var(--festive-accent);
+  color: #FFFDF8;
+}
+
+/* Shopping, Lights, Weather, Chores */
+[data-festive]:not([data-festive="classic"]) .s-cat-h {
+  border-bottom: 2px solid var(--festive-accent);
+}
+[data-festive]:not([data-festive="classic"]) .live-shopping-add {
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--festive-accent);
+}
+[data-festive]:not([data-festive="classic"]) .s-input-wrap {
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+[data-festive]:not([data-festive="classic"]) .usual-open {
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--festive-accent-2);
+}
+[data-festive]:not([data-festive="classic"]) .usual-product.is-added {
+  border-color: var(--festive-accent);
+}
+[data-festive]:not([data-festive="classic"]) .light-bar,
+[data-festive]:not([data-festive="classic"]) .light-color {
+  border: 1px solid var(--line);
+}
+[data-festive]:not([data-festive="classic"]) .light-line-fill {
+  background: var(--festive-glow);
+}
+[data-festive]:not([data-festive="classic"]) .forecast-day {
+  border-color: var(--line);
+}
+[data-festive]:not([data-festive="classic"]) .forecast-day.is-selected {
+  border-color: var(--festive-accent);
+  background: var(--paper-2);
+}
+[data-festive]:not([data-festive="classic"]) .forecast-detail {
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--festive-gold);
+}
+[data-festive]:not([data-festive="classic"]) .live-person-lane {
+  border: 1px solid var(--line);
+}
+
+/* Sheets, banners, toasts */
+[data-festive]:not([data-festive="classic"]) .sheet {
+  border: 2px solid var(--festive-gold);
+}
+[data-festive]:not([data-festive="classic"]) .sheet.sheet--usuals {
+  border: 0;
+}
+[data-festive]:not([data-festive="classic"]) .banner {
+  background: var(--festive-banner-bg);
+  color: var(--festive-banner-ink);
+}
+[data-festive]:not([data-festive="classic"]) .banner-btn--solid {
+  background: var(--festive-accent);
+  color: #FFFDF8;
+}
+[data-festive]:not([data-festive="classic"]) .toast {
+  background: var(--festive-rail);
+  color: #FFFDF8;
+  border: 1px solid var(--festive-gold);
+}
+[data-festive]:not([data-festive="classic"]) .toast--error {
+  background: var(--alert);
+  color: #FFFFFF;
+  border-color: transparent;
+}
+
+/* Ambient festive background & holiday badge */
+[data-festive="evergreen"] .amb-live-background {
+  background: radial-gradient(ellipse at 72% 18%, #1F4D38, #08140E 72%);
+}
+[data-festive="hearth"] .amb-live-background {
+  background: radial-gradient(ellipse at 72% 18%, #5D1B22, #12080A 72%);
+}
+[data-festive="frost"] .amb-live-background {
+  background: radial-gradient(ellipse at 72% 18%, #1E446B, #08101C 72%);
+}
+[data-festive]:not([data-festive="classic"]) .amb-festive {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 18px 0 12px;
+  border-radius: 999px;
+  background: rgba(14, 24, 18, .64);
+  border: 1px solid rgba(244, 200, 98, .65);
+  color: #FAF1DF;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+
+/* ================================================================
+   Magical Santa Sleigh Flyover & Cozy Corner Peek
+   ================================================================ */
+.santa-layer {
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 68;
+}
+
+@keyframes santaFly {
+  0% { transform: translate3d(-500px, 68px, 0) rotate(-3deg); }
+  22% { transform: translate3d(120px, 26px, 0) rotate(2deg); }
+  48% { transform: translate3d(520px, 64px, 0) rotate(-2deg); }
+  74% { transform: translate3d(920px, 22px, 0) rotate(2deg); }
+  100% { transform: translate3d(1380px, 54px, 0) rotate(-2deg); }
+}
+
+@keyframes santaPeekUp {
+  0% { transform: translate3d(0, 210px, 0); opacity: 0; }
+  14% { transform: translate3d(0, 0, 0); opacity: 1; }
+  84% { transform: translate3d(0, 0, 0); opacity: 1; }
+  100% { transform: translate3d(0, 210px, 0); opacity: 0; }
+}
+
+.santa-flyover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 460px;
+  height: 176px;
+  padding-top: 48px;
+  will-change: transform;
+  animation: santaFly 9.6s linear 1 forwards;
+}
+
+.santa-sleigh-svg {
+  display: block;
+}
+
+.santa-peek {
+  position: absolute;
+  right: 36px;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  will-change: transform;
+  animation: santaPeekUp 6.2s ease-in-out 1 forwards;
+}
+
+.santa-peek-svg {
+  display: block;
+}
+
+.santa-bubble {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: #FFFDF8;
+  color: #B81F25;
+  border: 3px solid #E5B03B;
+  font-family: var(--serif);
+  font-size: 28px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.05;
+  white-space: nowrap;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .22);
+}
+
+.santa-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  width: 14px;
+  height: 14px;
+  background: #FFFDF8;
+  border-right: 3px solid #E5B03B;
+  border-bottom: 3px solid #E5B03B;
+  transform: rotate(45deg);
+}
+
+.santa-bubble--sleigh {
+  position: absolute;
+  top: 0;
+  left: 112px;
+}
+
+.santa-bubble--sleigh::after {
+  left: 56px;
+}
+
+.santa-bubble--peek {
+  margin-bottom: 10px;
+  margin-right: 12px;
+}
+
+.santa-bubble--peek::after {
+  right: 54px;
+}
+
+.lite .santa-bubble {
+  box-shadow: none;
+}
+
+/* ================================================================
+   Display Settings: Christmas Theme & Santa Magic Picker
+   ================================================================ */
+.sheet--display { width: 660px; }
+.display-section-label { margin: 20px 0 10px; }
+.festive-modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.festive-modes button {
+  min-height: 74px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--paper-2);
+  border: 2px solid transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 5px;
+  text-align: left;
+}
+.festive-modes button:active { opacity: .82; }
+.festive-modes button.is-on {
+  background: var(--ink);
+  color: var(--paper);
+}
+.festive-mode-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.festive-mode-top b { font-size: 20px; font-weight: 800; }
+.festive-modes small { font-size: 14px; opacity: .78; line-height: 1.2; }
+.festive-swatches { display: inline-flex; gap: 5px; flex: none; }
+.festive-swatches i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .55);
+}
+
+.santa-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+.santa-controls button {
+  min-height: 62px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--paper-2);
+  font-size: 16px;
+  font-weight: 800;
+  text-align: center;
+}
+.santa-controls button.is-on {
+  background: var(--ink);
+  color: var(--paper);
+}
+.santa-controls button:active { opacity: .82; }
