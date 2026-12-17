@@ -50,6 +50,7 @@
   <link rel="stylesheet" href="css/views/weather.css">
   <link rel="stylesheet" href="css/views/photos.css">
   <link rel="stylesheet" href="css/christmas.css">
+  <link rel="stylesheet" href="css/elf-hack.css">
 </head>
 <body>
   <div class="stage" id="stage" data-mode="day">
@@ -70,6 +71,7 @@
 
     <main class="views">
       <div class="festive-garland" aria-hidden="true"></div>
+      <button class="elf-hack-bar" id="elfHackBar" aria-label="Open Live Elf Hacker Cam" hidden></button>
       <section class="view" id="view-home" data-view="home"></section>
       <section class="view" id="view-calendar" data-view="calendar"></section>
       <section class="view" id="view-weather" data-view="weather"></section>
@@ -86,6 +88,7 @@
     <div class="ambient" id="ambient"></div>
     <div class="night" id="night"></div>
     <div class="santa-layer" id="santaLayer" aria-hidden="true"></div>
+    <div class="elf-layer" id="elfLayer"></div>
   </div>
 
   <script>

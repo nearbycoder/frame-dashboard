@@ -28,7 +28,8 @@
     { id: 'classic', name: 'Classic', sub: 'Neutral year-round', swatches: ['#F2EEE6', '#17191D', '#7A756B'] }
   ];
   App.openDisplaySettings = function () {
-    var S = App.santa;
+    var S = App.santa, E = App.elf;
+    var elfLabel = function (m) { return m === 'auto' ? 'Elf hack: Dec 17' : m === 'on' ? 'Elf hack: On' : 'Elf hack: Off'; };
     App.sheet('<div class="sheet-pad"><div class="label">Display</div><h2 class="serif sheet-h">Display settings</h2>' +
       '<div class="display-modes">' +
       '<button data-mode="day" aria-pressed="' + (App.theme === 'light') + '" class="' + (App.theme === 'light' ? 'is-on' : '') + '">Light</button>' +
@@ -47,10 +48,40 @@
         '<button data-santa-send>Send Santa now!</button>' +
         '<button data-santa-visits aria-pressed="' + S.visits + '" class="' + (S.visits ? 'is-on' : '') + '">Santa visits: ' + (S.visits ? 'On' : 'Off') + '</button>' +
         '<button data-santa-sound aria-pressed="' + S.sound + '" class="' + (S.sound ? 'is-on' : '') + '">Jingle bells: ' + (S.sound ? 'On' : 'Muted') + '</button>' +
+        '</div>' : '') +
+      (E ? '<div class="label display-section-label">Elf mischief</div>' +
+        '<div class="santa-controls">' +
+        '<button data-elf-cam-open>Open Elf Cam</button>' +
+        '<button data-elf-peek>Elves peek!</button>' +
+        '<button data-elf-mode class="' + (E.isActive() ? 'is-on' : '') + '">' + elfLabel(E.mode) + '</button>' +
         '</div>' : '') + '</div>', {
       cls: 'sheet--display', onMount: function (sheet, close) {
         sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-modal', 'true'); sheet.setAttribute('aria-label', 'Display settings');
         sheet.addEventListener('click', function (e) {
+          var elfCam = e.target.closest('[data-elf-cam-open]');
+          if (elfCam && E) {
+            if (App.festive === 'classic') App.setFestive('evergreen');
+            close();
+            E.openCam();
+            return;
+          }
+          var elfPeek = e.target.closest('[data-elf-peek]');
+          if (elfPeek && E) {
+            if (App.festive === 'classic') App.setFestive('evergreen');
+            if (!E.isActive()) E.setMode('on');
+            close();
+            E.peek(true);
+            return;
+          }
+          var elfModeBtn = e.target.closest('[data-elf-mode]');
+          if (elfModeBtn && E) {
+            var order = ['auto', 'on', 'off'];
+            var next = order[(order.indexOf(E.mode) + 1) % order.length];
+            E.setMode(next);
+            elfModeBtn.classList.toggle('is-on', E.isActive());
+            elfModeBtn.textContent = elfLabel(E.mode);
+            return;
+          }
           var send = e.target.closest('[data-santa-send]');
           if (send && S) {
             if (App.festive === 'classic') App.setFestive('evergreen');
