@@ -8,19 +8,18 @@ const bootstrap = html.match(/<script>([\s\S]*?)<\/script>/)[1];
 const core = readFileSync(new URL('./js/app.js', import.meta.url), 'utf8');
 const art = readFileSync(new URL('./js/christmas-art.js', import.meta.url), 'utf8');
 const santa = readFileSync(new URL('./js/santa-magic.js', import.meta.url), 'utf8');
-const elfHack = readFileSync(new URL('./js/elf-hack.js', import.meta.url), 'utf8');
 
-function boot(storage, nowDate) {
+function boot(storage) {
   const root = { dataset: {}, classList: { toggle() {} } };
-  const stage = { dataset: { mode: 'day' }, classList: { toggle() {} } }, meta = {}, santaLayer = { innerHTML: '' }, elfLayer = { innerHTML: '', addEventListener() {} }, elfHackBar = { hidden: true, innerHTML: '', firstChild: null, addEventListener() {} };
+  const stage = { dataset: { mode: 'day' }, classList: { toggle() {} } }, meta = {}, santaLayer = { innerHTML: '' };
   const timers = [];
   const context = {
-    window: { DATA: {}, ELF_MEDIA: { cam: 'data:image/jpeg;base64,AA', peek: 'data:image/webp;base64,BB' } }, localStorage: storage,
+    window: { DATA: {} }, localStorage: storage,
     document: {
       hidden: false,
       documentElement: root,
       addEventListener() {},
-      querySelector: s => s === '#stage' ? stage : s === '#santaLayer' ? santaLayer : s === '#elfLayer' ? elfLayer : s === '#elfHackBar' ? elfHackBar : meta,
+      querySelector: s => s === '#stage' ? stage : s === '#santaLayer' ? santaLayer : meta,
     },
     location: { search: '?lite=1' }, navigator: { userAgent: 'Android 6 HomeHQKiosk' },
     setTimeout: (fn, ms) => { const id = timers.length + 1; timers.push({ id, fn, ms, cleared: false }); return id; },
@@ -30,11 +29,9 @@ function boot(storage, nowDate) {
   vm.runInContext(bootstrap, context);
   vm.runInContext(core, context);
   context.App = context.window.App;
-  if (nowDate) context.App.now = () => nowDate;
   vm.runInContext(art, context);
   vm.runInContext(santa, context);
-  vm.runInContext(elfHack, context);
-  return { app: context.window.App, root, stage, meta, santaLayer, elfLayer, elfHackBar, timers };
+  return { app: context.window.App, root, stage, meta, santaLayer, timers };
 }
 
 test('dark dashboard preference survives overlays and a new page boot', () => {
@@ -119,7 +116,7 @@ test('Christmas countdown handles regular days, Christmas Eve, Christmas Day, ho
 test('Santa visits fly over with Ho Ho Ho, respect Night and Classic modes, and clean up DOM', () => {
   const values = new Map();
   const storage = { getItem: k => values.get(k), setItem: (k, v) => values.set(k, v) };
-  const f = boot(storage, new Date(2026, 11, 10, 14, 0));
+  const f = boot(storage);
   f.app.emit('ready');
   assert.equal(f.timers.length, 1);
   // Trigger welcome flyover
@@ -143,36 +140,7 @@ test('Santa visits fly over with Ho Ho Ho, respect Night and Classic modes, and 
   // Sound & visit preferences persist
   f.app.santa.setSound(false);
   f.app.santa.setVisits(false);
-  const reloaded = boot(storage, new Date(2026, 11, 10, 14, 0));
+  const reloaded = boot(storage);
   assert.equal(reloaded.app.santa.sound, false);
   assert.equal(reloaded.app.santa.visits, false);
-});
-
-test('One-day Elf Hack auto-activates only on Dec 17, 2026, supports overrides, and cleans up after peeking', () => {
-  const values = new Map();
-  const storage = { getItem: k => values.get(k), setItem: (k, v) => values.set(k, v) };
-  const onDay = boot(storage, new Date(2026, 11, 17, 8, 30));
-  assert.equal(onDay.app.elf.isActive(), true);
-  assert.equal(onDay.app.elf.isActive(new Date(2026, 11, 16, 23, 59)), false);
-  assert.equal(onDay.app.elf.isActive(new Date(2026, 11, 18, 0, 1)), false);
-  onDay.app.emit('ready');
-  assert.equal(onDay.root.dataset.elfHack, 'on');
-  assert.equal(onDay.elfHackBar.hidden, false);
-  assert.equal(onDay.app.elf.peek(true), true);
-  assert.ok(onDay.elfLayer.innerHTML.includes('elf-peek-wrap'));
-  // Clears in Night mode
-  onDay.app.setMode('night');
-  assert.equal(onDay.elfLayer.innerHTML, '');
-  // Manual override off persists
-  onDay.app.resumeDashboard();
-  onDay.app.elf.setMode('off');
-  assert.equal(onDay.app.elf.isActive(), false);
-  assert.equal(onDay.root.dataset.elfHack, 'off');
-  assert.equal(boot(storage, new Date(2026, 11, 17, 9, 0)).app.elf.isActive(), false);
-  // Manual override on works on any day
-  onDay.app.elf.setMode('on');
-  assert.equal(boot(storage, new Date(2026, 11, 20, 9, 0)).app.elf.isActive(), true);
-  // Classic mode always turns elf hack off
-  onDay.app.setFestive('classic');
-  assert.equal(onDay.app.elf.isActive(), false);
 });
