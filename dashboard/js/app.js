@@ -5,14 +5,14 @@
   var App = window.App = { state: D, views: {}, current: null, mode: 'day' };
   App.lite = !!window.HQ_LITE;
   App.theme = window.HQ_THEME === 'dark' ? 'dark' : 'light';
-  var FESTIVE_THEMES = ['evergreen', 'hearth', 'frost', 'classic'];
+  var FESTIVE_THEMES = ['midnight', 'champagne', 'disco', 'classic'];
   var THEME_COLORS = {
-    evergreen: { light: '#F6F1E6', dark: '#0E1B15' },
-    hearth: { light: '#F7EFE4', dark: '#1B0F10' },
-    frost: { light: '#EEF3F8', dark: '#0C1522' },
+    midnight: { light: '#F5F1E6', dark: '#0B1026' },
+    champagne: { light: '#FAF0EA', dark: '#1C0D17' },
+    disco: { light: '#F0F1F8', dark: '#0F0C22' },
     classic: { light: '#F2EEE6', dark: '#17191D' }
   };
-  App.festive = FESTIVE_THEMES.indexOf(window.HQ_FESTIVE) >= 0 ? window.HQ_FESTIVE : 'evergreen';
+  App.festive = FESTIVE_THEMES.indexOf(window.HQ_FESTIVE) >= 0 ? window.HQ_FESTIVE : 'midnight';
   function themeColor() { return (THEME_COLORS[App.festive] || THEME_COLORS.classic)[App.theme]; }
   var $ = App.$ = function (s, r) { return (r || document).querySelector(s); };
   App.$$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -269,16 +269,16 @@
     try { localStorage.setItem('homehq.festive', f); } catch (_) {}
     App.emit('festive', f);
   };
-  App.christmasCountdown = function (date) {
-    var d = date || App.now();
-    var m = d.getMonth(), day = d.getDate();
-    if (m === 11 && day === 25) return 'Merry Christmas!';
-    if (m === 11 && day === 24) return 'Christmas Eve';
-    if (m === 11 && day > 25) return 'Happy Holidays!';
-    var todayUtc = Date.UTC(d.getFullYear(), m, day);
-    var xmasUtc = Date.UTC(d.getFullYear(), 11, 25);
-    var days = Math.round((xmasUtc - todayUtc) / 86400000);
-    return days === 1 ? '1 day to Christmas' : days + ' days to Christmas';
+  // The year being celebrated: this one during January, otherwise the next.
+  App.newYearFor = function (d) { return d.getFullYear() + (d.getMonth() === 0 ? 0 : 1); };
+  App.newYearCountdown = function (date) {
+    var d = date || App.now(), y = d.getFullYear(), m = d.getMonth(), day = d.getDate(), year = App.newYearFor(d);
+    if (m === 0) return day === 1 ? 'Happy New Year!' : 'Hello, ' + year + '!';
+    if (m === 11 && day === 31) {
+      return d.getHours() < 18 ? 'New Year’s Eve' : App.fmt.mins(Math.ceil((new Date(year, 0, 1) - d) / 60000)) + ' to ' + year;
+    }
+    var days = Math.round((Date.UTC(year, 0, 1) - Date.UTC(y, m, day)) / 86400000);
+    return days + ' days to ' + year;
   };
   App.resumeDashboard = function () { App.setMode(App.theme === 'dark' ? 'dark' : 'day'); };
 

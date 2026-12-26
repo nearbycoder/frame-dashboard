@@ -14,7 +14,7 @@ Tap **Settings**, directly above **Updates**, to choose a Wi-Fi network. The And
 
 ## Develop on a computer
 
-Tap **Display** in the sidebar to open display settings. **Light** and **Dark** change the interactive dashboard brightness, **Christmas theme** switches between **Evergreen**, **Santa’s Hearth**, **Winter Frost**, and **Classic**, and **Santa magic** lets you summon Santa immediately or toggle periodic sleigh visits and jingle bells; choices are remembered across page reloads and updates. **Ambient** and **Night** remain available without changing the saved theme.
+Tap **Display** in the sidebar to open display settings. **Light** and **Dark** change the interactive dashboard brightness, **New Year’s theme** switches between **Midnight Gold**, **Rosé Champagne**, **Disco Silver**, and **Classic**, and **Fireworks** launches a show immediately or toggles the periodic shows and chimes; at 11:59:50 PM on December 31 the frame counts down to midnight (except in **Night**); choices are remembered across page reloads and updates. **Ambient** and **Night** remain available without changing the saved theme.
 
 Requires Node.js 24 and npm. From `dashboard/`:
 

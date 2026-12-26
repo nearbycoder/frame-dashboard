@@ -2,8 +2,8 @@
 import './icons.js';
 import './data.js';
 import './app.js';
-import './christmas-art.js';
-import './santa-magic.js';
+import './newyear-art.js';
+import './newyear-magic.js';
 import './lights.js';
 import './household.js';
 import './system.js';

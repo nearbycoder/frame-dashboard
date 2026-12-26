@@ -1,0 +1,650 @@
+/* New Year's themes: midnight clock, champagne, party hats, mirror balls, fireworks & confetti.
+   Target: Android WebView 106 (cssTarget chrome61) — no CSS nesting, no color-mix(),
+   no oklch(), no dvh, no 4/8-digit hex colors.
+   Product photos, family photos, and live light swatches remain unstyled. */
+
+/* Shared party bunting and confetti pattern */
+:root {
+  --festive-garland: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='36' viewBox='0 0 320 36'%3E%3Cpath d='M0 4Q80 16 160 6Q240 16 320 4' fill='none' stroke='%23B98A25' stroke-width='2.4'/%3E%3Cpath d='M13 7h22l-11 21z' fill='%23D9437A' stroke='%237C1C42' stroke-width='1.2' stroke-linejoin='round'/%3E%3Cpath d='M24 10l1.500 3.200 3.500.4-2.600 2.300.7 3.500-3.100-1.700-3.100 1.700.7-3.500-2.600-2.300 3.500-.4z' fill='%23FFF7E0'/%3E%3Cpath d='M64 5v6' stroke='%23B98A25' stroke-width='1.500'/%3E%3Ccircle cx='64' cy='19' r='9' fill='%23B9C6F2' stroke='%233D4A80' stroke-width='1.300'/%3E%3Cpath d='M56 15h16M55 19h18M56 23h16M64 10v18M59.5 11q-3 8 0 16M68.5 11q3 8 0 16' stroke='%233D4A80' stroke-width='.8' fill='none'/%3E%3Ccircle cx='61' cy='15' r='2' fill='%23fff'/%3E%3Cpath d='M93 9h22l-11 21z' fill='%23E0A52C' stroke='%238C6414' stroke-width='1.2' stroke-linejoin='round'/%3E%3Cpath d='M104 12l1.500 3.200 3.500.4-2.600 2.300.7 3.500-3.100-1.700-3.100 1.700.7-3.500-2.600-2.300 3.500-.4z' fill='%23FFF7E0'/%3E%3Cpath d='M133 7h22l-11 21z' fill='%233E5BC9' stroke='%2322357F' stroke-width='1.2' stroke-linejoin='round'/%3E%3Cpath d='M144 10l1.500 3.200 3.500.4-2.600 2.300.7 3.500-3.100-1.700-3.100 1.700.7-3.500-2.600-2.300 3.500-.4z' fill='%23FFF7E0'/%3E%3Cpath d='M173 8h22l-11 21z' fill='%238A63D8' stroke='%234B2F87' stroke-width='1.2' stroke-linejoin='round'/%3E%3Cpath d='M184 11l1.500 3.200 3.500.4-2.600 2.300.7 3.500-3.100-1.700-3.100 1.700.7-3.500-2.600-2.300 3.500-.4z' fill='%23FFF7E0'/%3E%3Cpath d='M224 5v6' stroke='%23B98A25' stroke-width='1.500'/%3E%3Ccircle cx='224' cy='19' r='9' fill='%23B9C6F2' stroke='%233D4A80' stroke-width='1.300'/%3E%3Cpath d='M216 15h16M215 19h18M216 23h16M224 10v18M219.5 11q-3 8 0 16M228.5 11q3 8 0 16' stroke='%233D4A80' stroke-width='.8' fill='none'/%3E%3Ccircle cx='221' cy='15' r='2' fill='%23fff'/%3E%3Cpath d='M253 9h22l-11 21z' fill='%23D9437A' stroke='%237C1C42' stroke-width='1.2' stroke-linejoin='round'/%3E%3Cpath d='M264 12l1.500 3.200 3.500.4-2.600 2.300.7 3.500-3.100-1.700-3.100 1.700.7-3.500-2.600-2.300 3.500-.4z' fill='%23FFF7E0'/%3E%3Cpath d='M289 6h22l-11 21z' fill='%23E0A52C' stroke='%238C6414' stroke-width='1.2' stroke-linejoin='round'/%3E%3Cpath d='M300 9l1.500 3.200 3.500.4-2.600 2.300.7 3.500-3.100-1.700-3.100 1.700.7-3.500-2.600-2.300 3.500-.4z' fill='%23FFF7E0'/%3E%3C/svg%3E");
+  --festive-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg opacity='0.2' stroke-linecap='round' fill='none'%3E%3Cpath stroke='%23C08A1E' stroke-width='2.2' d='M51.7 46.0L66.0 46.0M50.7 49.9L63.1 57.0M47.9 52.7L55.0 65.1M44.0 53.7L44.0 68.0M40.2 52.7L33.0 65.1M37.3 49.9L24.9 57.0M36.3 46.0L22.0 46.0M37.3 42.2L24.9 35.0M40.1 39.3L33.0 26.9M44.0 38.3L44.0 24.0M47.9 39.3L55.0 26.9M50.7 42.1L63.1 35.0'/%3E%3Cpath stroke='%233E5BC9' stroke-width='2.2' d='M197.1 172.0L214.0 172.0M195.9 176.6L210.5 185.0M192.6 179.9L201.0 194.5M188.0 181.1L188.0 198.0M183.4 179.9L175.0 194.5M180.1 176.6L165.5 185.0M178.9 172.0L162.0 172.0M180.1 167.4L165.5 159.0M183.4 164.1L175.0 149.5M188.0 162.9L188.0 146.0M192.6 164.1L201.0 149.5M195.9 167.4L210.5 159.0'/%3E%3Cpath d='M140 30q10-8 14 3t14 3 14 3' stroke='%23D9437A' stroke-width='3'/%3E%3Cpath d='M34 176q-8 10 3 14t3 14 3 14' stroke='%238A63D8' stroke-width='3'/%3E%3Crect x='110' y='92' width='8' height='5' transform='rotate(20 110 92)' fill='%23D9437A'/%3E%3Crect x='226' y='72' width='8' height='5' transform='rotate(50 226 72)' fill='%23C08A1E'/%3E%3Crect x='92' y='150' width='8' height='5' transform='rotate(70 92 150)' fill='%233E5BC9'/%3E%3Crect x='118' y='226' width='8' height='5' transform='rotate(15 118 226)' fill='%23C08A1E'/%3E%3Crect x='236' y='236' width='8' height='5' transform='rotate(40 236 236)' fill='%23D9437A'/%3E%3Crect x='14' y='112' width='8' height='5' transform='rotate(35 14 112)' fill='%238A63D8'/%3E%3Crect x='168' y='104' width='8' height='5' transform='rotate(65 168 104)' fill='%238A63D8'/%3E%3C/g%3E%3C/svg%3E");
+}
+:root[data-theme="dark"] {
+  --festive-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg opacity='0.22' stroke-linecap='round' fill='none'%3E%3Cpath stroke='%23F2C968' stroke-width='2.2' d='M51.7 46.0L66.0 46.0M50.7 49.9L63.1 57.0M47.9 52.7L55.0 65.1M44.0 53.7L44.0 68.0M40.2 52.7L33.0 65.1M37.3 49.9L24.9 57.0M36.3 46.0L22.0 46.0M37.3 42.2L24.9 35.0M40.1 39.3L33.0 26.9M44.0 38.3L44.0 24.0M47.9 39.3L55.0 26.9M50.7 42.1L63.1 35.0'/%3E%3Cpath stroke='%238FB0FF' stroke-width='2.2' d='M197.1 172.0L214.0 172.0M195.9 176.6L210.5 185.0M192.6 179.9L201.0 194.5M188.0 181.1L188.0 198.0M183.4 179.9L175.0 194.5M180.1 176.6L165.5 185.0M178.9 172.0L162.0 172.0M180.1 167.4L165.5 159.0M183.4 164.1L175.0 149.5M188.0 162.9L188.0 146.0M192.6 164.1L201.0 149.5M195.9 167.4L210.5 159.0'/%3E%3Cpath d='M140 30q10-8 14 3t14 3 14 3' stroke='%23F07FA8' stroke-width='3'/%3E%3Cpath d='M34 176q-8 10 3 14t3 14 3 14' stroke='%23B79BFF' stroke-width='3'/%3E%3Crect x='110' y='92' width='8' height='5' transform='rotate(20 110 92)' fill='%23F07FA8'/%3E%3Crect x='226' y='72' width='8' height='5' transform='rotate(50 226 72)' fill='%23F2C968'/%3E%3Crect x='92' y='150' width='8' height='5' transform='rotate(70 92 150)' fill='%238FB0FF'/%3E%3Crect x='118' y='226' width='8' height='5' transform='rotate(15 118 226)' fill='%23F2C968'/%3E%3Crect x='236' y='236' width='8' height='5' transform='rotate(40 236 236)' fill='%23F07FA8'/%3E%3Crect x='14' y='112' width='8' height='5' transform='rotate(35 14 112)' fill='%23B79BFF'/%3E%3Crect x='168' y='104' width='8' height='5' transform='rotate(65 168 104)' fill='%23B79BFF'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ---------------- Midnight Gold (default) ---------------- */
+:root[data-festive="midnight"] {
+  --paper: #F5F1E6;
+  --paper-2: #E7E1D0;
+  --card: #FFFDF7;
+  --ink: #141C40;
+  --ink-rgb: 20 28 64;
+  --ink-2: #333C66;
+  --mute: #646A85;
+  --line: #D3CBB5;
+  --ok: #1A7A5C;
+  --festive-accent: #2C409F;
+  --festive-on-accent: #FFFDF8;
+  --festive-accent-2: #8A5F0C;
+  --festive-gold: #C9962B;
+  --festive-glow: #FBE3A4;
+  --festive-rail: #0F1738;
+  --festive-rail-ink: #F3EDDC;
+  --festive-rail-hover: #1E2A5C;
+  --festive-pill-bg: #FBEBC2;
+  --festive-pill-ink: #6B4708;
+  --festive-pill-border: #DDBB6B;
+  --festive-banner-bg: #F2C968;
+  --festive-banner-ink: #141C40;
+}
+
+:root[data-theme="dark"][data-festive="midnight"] {
+  --paper: #0B1026;
+  --paper-2: #1C2550;
+  --card: #141B3C;
+  --ink: #F6F0DF;
+  --ink-rgb: 246 240 223;
+  --ink-2: #D6D2C6;
+  --mute: #A2A8C6;
+  --line: #313C70;
+  --ok: #4FD0A0;
+  --festive-accent: #EDBF55;
+  --festive-on-accent: #11183A;
+  --festive-accent-2: #F0C766;
+  --festive-gold: #EDBF55;
+  --festive-glow: #5A4718;
+  --festive-rail: #060A1A;
+  --festive-rail-ink: #F3EDDC;
+  --festive-rail-hover: #1A2350;
+  --festive-pill-bg: #2A3365;
+  --festive-pill-ink: #F7D681;
+  --festive-pill-border: #6E6440;
+  --festive-banner-bg: #EDBF55;
+  --festive-banner-ink: #11183A;
+  --c-ink: #0B1026;
+}
+
+/* ---------------- Rosé Champagne ---------------- */
+:root[data-festive="champagne"] {
+  --paper: #FAF0EA;
+  --paper-2: #F0DFD6;
+  --card: #FFFBF8;
+  --ink: #43182F;
+  --ink-rgb: 67 24 47;
+  --ink-2: #69384F;
+  --mute: #86626F;
+  --line: #E2CBC0;
+  --ok: #1E7758;
+  --festive-accent: #A82B5C;
+  --festive-on-accent: #FFFDF8;
+  --festive-accent-2: #8C5A1E;
+  --festive-gold: #C98F3A;
+  --festive-glow: #FADFB6;
+  --festive-rail: #4A1733;
+  --festive-rail-ink: #FBEDE6;
+  --festive-rail-hover: #682548;
+  --festive-pill-bg: #F9E1D8;
+  --festive-pill-ink: #852048;
+  --festive-pill-border: #E4B7A2;
+  --festive-banner-bg: #F2C98A;
+  --festive-banner-ink: #43182F;
+}
+
+:root[data-theme="dark"][data-festive="champagne"] {
+  --paper: #1C0D17;
+  --paper-2: #3A1D30;
+  --card: #291422;
+  --ink: #FBEFE8;
+  --ink-rgb: 251 239 232;
+  --ink-2: #E3CCCB;
+  --mute: #BC98A6;
+  --line: #58304A;
+  --ok: #52CB9C;
+  --festive-accent: #F29AB4;
+  --festive-on-accent: #2B0F20;
+  --festive-accent-2: #F0C27C;
+  --festive-gold: #F0C27C;
+  --festive-glow: #654420;
+  --festive-rail: #12070E;
+  --festive-rail-ink: #FBEFE8;
+  --festive-rail-hover: #351A2B;
+  --festive-pill-bg: #45233A;
+  --festive-pill-ink: #FBC3C6;
+  --festive-pill-border: #7A4659;
+  --festive-banner-bg: #F0C27C;
+  --festive-banner-ink: #2B0F20;
+  --c-ink: #1C0D17;
+}
+
+/* ---------------- Disco Silver ---------------- */
+:root[data-festive="disco"] {
+  --paper: #F0F1F8;
+  --paper-2: #DFE1F0;
+  --card: #FCFCFF;
+  --ink: #221B4B;
+  --ink-rgb: 34 27 75;
+  --ink-2: #453D74;
+  --mute: #6D6990;
+  --line: #CBCCE2;
+  --ok: #17786A;
+  --festive-accent: #6A3CC0;
+  --festive-on-accent: #FFFFFF;
+  --festive-accent-2: #1D6B8C;
+  --festive-gold: #A987E8;
+  --festive-glow: #D9CCFA;
+  --festive-rail: #221B4B;
+  --festive-rail-ink: #F0EEFC;
+  --festive-rail-hover: #382D74;
+  --festive-pill-bg: #E6DFFA;
+  --festive-pill-ink: #52299F;
+  --festive-pill-border: #BFAEEB;
+  --festive-banner-bg: #D9CCFA;
+  --festive-banner-ink: #221B4B;
+}
+
+:root[data-theme="dark"][data-festive="disco"] {
+  --paper: #0F0C22;
+  --paper-2: #282150;
+  --card: #1A1538;
+  --ink: #F2F0FC;
+  --ink-rgb: 242 240 252;
+  --ink-2: #D2CDEB;
+  --mute: #A49DC8;
+  --line: #3D3470;
+  --ok: #4FD0B8;
+  --festive-accent: #B99BFA;
+  --festive-on-accent: #150F33;
+  --festive-accent-2: #7FD3F0;
+  --festive-gold: #C6B0FA;
+  --festive-glow: #44327E;
+  --festive-rail: #080616;
+  --festive-rail-ink: #F2F0FC;
+  --festive-rail-hover: #251D4C;
+  --festive-pill-bg: #30276A;
+  --festive-pill-ink: #D3C0FF;
+  --festive-pill-border: #5D4BA0;
+  --festive-banner-bg: #C6B0FA;
+  --festive-banner-ink: #150F33;
+  --c-ink: #0F0C22;
+}
+
+/* ================================================================
+   Shared Festive Layout & Illustrated Artwork
+   ================================================================ */
+.festive-garland { display: none; }
+.festive-countdown { display: none; }
+.festive-clock-hero { display: none; }
+.festive-card-art { display: none; }
+.amb-festive { display: none; }
+
+[data-festive]:not([data-festive="classic"]) .views::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  background-image: var(--festive-pattern);
+  background-repeat: repeat;
+  pointer-events: none;
+  z-index: 0;
+}
+
+[data-festive]:not([data-festive="classic"]) .festive-garland {
+  display: block;
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 36px;
+  background-image: var(--festive-garland);
+  background-repeat: repeat-x;
+  background-position: top center;
+  pointer-events: none;
+  z-index: 35;
+}
+
+[data-festive]:not([data-festive="classic"]) .stage.is-bleed-view .festive-garland,
+[data-festive]:not([data-festive="classic"]) .stage[data-mode="ambient"] .festive-garland,
+[data-festive]:not([data-festive="classic"]) .stage[data-mode="night"] .festive-garland {
+  display: none;
+}
+
+[data-festive]:not([data-festive="classic"]) .view:not(.view--bleed) {
+  padding-top: 44px;
+}
+
+/* Festive navigation rail */
+[data-festive]:not([data-festive="classic"]) .rail {
+  background: var(--festive-rail);
+  border-right: 2px solid var(--festive-gold);
+}
+[data-festive]:not([data-festive="classic"]) .rail-item {
+  color: var(--festive-rail-ink);
+}
+[data-festive]:not([data-festive="classic"]) .rail-item:active {
+  background: var(--festive-rail-hover);
+}
+[data-festive]:not([data-festive="classic"]) .rail-item.is-active {
+  background: var(--festive-accent);
+  color: var(--festive-on-accent);
+  box-shadow: inset 4px 0 0 var(--festive-gold);
+}
+[data-festive]:not([data-festive="classic"]) .rail-item.is-active:active {
+  background: var(--festive-accent);
+}
+[data-festive]:not([data-festive="classic"]) .rail-clock {
+  color: var(--festive-rail-ink);
+  border-top: 1px solid rgba(255, 255, 255, .14);
+}
+[data-festive]:not([data-festive="classic"]) .rail-clock.is-holding {
+  background: var(--festive-rail-hover);
+}
+[data-festive]:not([data-festive="classic"]) .rail-clock span {
+  color: var(--festive-gold);
+}
+[data-festive]:not([data-festive="classic"]) .update-dot {
+  background: var(--festive-gold);
+  box-shadow: 0 0 0 2px var(--festive-rail);
+}
+
+/* Home clock, hero midnight clock illustration, countdown badge, and weather divider */
+[data-festive]:not([data-festive="classic"]) .live-home {
+  grid-template-rows: 232px 1fr;
+}
+[data-festive]:not([data-festive="classic"]) .h-clock {
+  position: relative;
+  border-bottom: 3px solid var(--festive-accent);
+}
+[data-festive]:not([data-festive="classic"]) .h-time {
+  font-size: 138px;
+}
+[data-festive]:not([data-festive="classic"]) .h-clock .h-date,
+[data-festive]:not([data-festive="classic"]) .h-clock .live-note {
+  padding-right: 232px;
+}
+[data-festive]:not([data-festive="classic"]) .festive-clock-hero {
+  display: block;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 0;
+  z-index: 2;
+  cursor: pointer;
+}
+[data-festive]:not([data-festive="classic"]) .festive-clock-hero:active {
+  transform: scale(.96);
+}
+[data-festive]:not([data-festive="classic"]) .festive-hero-svg {
+  display: block;
+}
+[data-festive]:not([data-festive="classic"]) .live-home-weather {
+  border-bottom: 3px solid var(--festive-accent);
+}
+[data-festive]:not([data-festive="classic"]) .h-ampm {
+  color: var(--festive-accent);
+}
+[data-festive]:not([data-festive="classic"]) .h-date {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+[data-festive]:not([data-festive="classic"]) .h-date b {
+  margin-right: 0;
+}
+[data-festive]:not([data-festive="classic"]) .festive-countdown {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 12px 4px 8px;
+  border-radius: 999px;
+  background: var(--festive-pill-bg);
+  color: var(--festive-pill-ink);
+  border: 1px solid var(--festive-pill-border);
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 800;
+  font-stretch: 80%;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+/* Cards & Home overview illustrated corner accents */
+[data-festive]:not([data-festive="classic"]) .card {
+  border: 1px solid var(--line);
+}
+[data-festive]:not([data-festive="classic"]) .live-home-overview .card {
+  padding-right: 108px;
+  overflow: hidden;
+}
+[data-festive]:not([data-festive="classic"]) .festive-card-art {
+  display: block;
+  position: absolute;
+  right: 14px;
+  bottom: 10px;
+  pointer-events: none;
+}
+[data-festive]:not([data-festive="classic"]) .live-home-overview .card:nth-child(1) {
+  border-left: 5px solid var(--festive-accent);
+}
+[data-festive]:not([data-festive="classic"]) .live-home-overview .card:nth-child(2) {
+  border-left: 5px solid var(--festive-accent-2);
+}
+[data-festive]:not([data-festive="classic"]) .live-home-overview .card:nth-child(3) {
+  border-left: 5px solid var(--festive-gold);
+}
+[data-festive]:not([data-festive="classic"]) .live-home-overview .card .label {
+  color: var(--festive-accent-2);
+}
+[data-festive]:not([data-festive="classic"]) .live-home-overview .card:nth-child(1) .label {
+  color: var(--festive-accent);
+}
+
+/* Buttons, chips, segments, calendar week */
+[data-festive]:not([data-festive="classic"]) .btn {
+  border-color: var(--ink);
+}
+[data-festive]:not([data-festive="classic"]) .btn--solid {
+  background: var(--festive-accent);
+  border-color: var(--festive-accent);
+  color: var(--festive-on-accent);
+}
+[data-festive]:not([data-festive="classic"]) .seg button.is-on,
+[data-festive]:not([data-festive="classic"]) .chip.is-on,
+[data-festive]:not([data-festive="classic"]) .live-week button.is-on,
+[data-festive]:not([data-festive="classic"]) .live-shopping-check.is-done,
+[data-festive]:not([data-festive="classic"]) .s-tile.is-on,
+[data-festive]:not([data-festive="classic"]) .display-modes button.is-on,
+[data-festive]:not([data-festive="classic"]) .festive-modes button.is-on,
+[data-festive]:not([data-festive="classic"]) .party-controls button.is-on {
+  background: var(--festive-accent);
+  color: var(--festive-on-accent);
+}
+
+/* Shopping, Lights, Weather, Chores */
+[data-festive]:not([data-festive="classic"]) .s-cat-h {
+  border-bottom: 2px solid var(--festive-accent);
+}
+[data-festive]:not([data-festive="classic"]) .live-shopping-add {
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--festive-accent);
+}
+[data-festive]:not([data-festive="classic"]) .s-input-wrap {
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+[data-festive]:not([data-festive="classic"]) .usual-open {
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--festive-accent-2);
+}
+[data-festive]:not([data-festive="classic"]) .usual-product.is-added {
+  border-color: var(--festive-accent);
+}
+[data-festive]:not([data-festive="classic"]) .light-bar,
+[data-festive]:not([data-festive="classic"]) .light-color {
+  border: 1px solid var(--line);
+}
+[data-festive]:not([data-festive="classic"]) .light-line-fill {
+  background: var(--festive-glow);
+}
+[data-festive]:not([data-festive="classic"]) .forecast-day {
+  border-color: var(--line);
+}
+[data-festive]:not([data-festive="classic"]) .forecast-day.is-selected {
+  border-color: var(--festive-accent);
+  background: var(--paper-2);
+}
+[data-festive]:not([data-festive="classic"]) .forecast-detail {
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--festive-gold);
+}
+[data-festive]:not([data-festive="classic"]) .live-person-lane {
+  border: 1px solid var(--line);
+}
+
+/* Sheets, banners, toasts */
+[data-festive]:not([data-festive="classic"]) .sheet {
+  border: 2px solid var(--festive-gold);
+}
+[data-festive]:not([data-festive="classic"]) .sheet.sheet--usuals {
+  border: 0;
+}
+[data-festive]:not([data-festive="classic"]) .banner {
+  background: var(--festive-banner-bg);
+  color: var(--festive-banner-ink);
+}
+[data-festive]:not([data-festive="classic"]) .banner-btn--solid {
+  background: var(--festive-accent);
+  color: var(--festive-on-accent);
+}
+[data-festive]:not([data-festive="classic"]) .toast {
+  background: var(--festive-rail);
+  color: #FFFDF8;
+  border: 1px solid var(--festive-gold);
+}
+[data-festive]:not([data-festive="classic"]) .toast--error {
+  background: var(--alert);
+  color: #FFFFFF;
+  border-color: transparent;
+}
+
+/* Ambient festive background & holiday badge */
+[data-festive="midnight"] .amb-live-background {
+  background: radial-gradient(ellipse at 72% 18%, #2A3A8A, #070B1E 72%);
+}
+[data-festive="champagne"] .amb-live-background {
+  background: radial-gradient(ellipse at 72% 18%, #6E2348, #14070F 72%);
+}
+[data-festive="disco"] .amb-live-background {
+  background: radial-gradient(ellipse at 72% 18%, #4A3596, #0B081C 72%);
+}
+[data-festive]:not([data-festive="classic"]) .amb-festive {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 18px 0 12px;
+  border-radius: 999px;
+  background: rgba(11, 16, 38, .68);
+  border: 1px solid rgba(244, 200, 98, .65);
+  color: #FAF1DF;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+
+/* ================================================================
+   Fireworks show, champagne toast & midnight countdown (transform/opacity only)
+   ================================================================ */
+.party-layer,
+.party-show,
+.party-sky {
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.party-layer { z-index: 68; }
+.party-sky {
+  background: #070B20;
+  opacity: 0;
+  animation: partySky 9s linear 1 forwards;
+}
+.party-show--midnight .party-sky { animation-duration: 24s; }
+.party-show--count .party-sky { animation: none; opacity: .92; }
+
+@keyframes partySky {
+  0% { opacity: 0; }
+  7% { opacity: .92; }
+  90% { opacity: .92; }
+  100% { opacity: 0; }
+}
+@keyframes partyRocket {
+  0% { transform: translate3d(0, 420px, 0); opacity: 0; }
+  15% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translate3d(0, 0, 0); opacity: 0; }
+}
+@keyframes partyBurst {
+  0% { transform: scale(.06); opacity: 0; }
+  8% { opacity: 1; }
+  45% { transform: scale(.94); opacity: 1; }
+  100% { transform: translate3d(0, 26px, 0) scale(1); opacity: 0; }
+}
+/* Same burst, then idle until the next volley of the longer midnight show. */
+@keyframes partyBurstLoop {
+  0% { transform: scale(.06); opacity: 0; }
+  3% { opacity: 1; }
+  15% { transform: scale(.94); opacity: 1; }
+  33% { transform: translate3d(0, 26px, 0) scale(1); opacity: 0; }
+  100% { transform: scale(1); opacity: 0; }
+}
+@keyframes partyTitle {
+  0% { transform: scale(.7); opacity: 0; }
+  10% { transform: scale(1); opacity: 1; }
+  88% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1); opacity: 0; }
+}
+@keyframes partyToast {
+  0% { transform: translate3d(0, 280px, 0); }
+  14% { transform: translate3d(0, 0, 0); }
+  84% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(0, 280px, 0); }
+}
+
+.party-rocket {
+  position: absolute;
+  width: 4px;
+  height: 46px;
+  border-radius: 4px;
+  background: linear-gradient(#FFF3C9, rgba(255, 215, 102, 0));
+  opacity: 0;
+  animation: partyRocket .7s ease-out 1 both;
+}
+.party-burst {
+  position: absolute;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: partyBurst 2.1s ease-out 1 both;
+}
+.party-show--midnight .party-burst { animation: partyBurstLoop 6.4s ease-out 3 both; }
+.party-burst-svg, .party-toast-svg { display: block; }
+
+.party-title {
+  position: absolute;
+  left: 0; right: 0; top: 300px;
+  text-align: center;
+  color: #FFE9AE;
+  animation: partyTitle 8.8s ease-out 1 both;
+}
+.party-show--midnight .party-title { animation-duration: 23.8s; }
+.party-title b {
+  display: block;
+  font-family: var(--serif);
+  font-size: 118px;
+  font-weight: 400;
+  line-height: 1.05;
+}
+.party-title span {
+  display: block;
+  margin-top: 12px;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  color: #FFFFFF;
+}
+.party-count {
+  position: absolute;
+  left: 0; right: 0; top: 150px;
+  text-align: center;
+  font-family: var(--serif);
+  font-size: 420px;
+  line-height: 1.1;
+  color: #FFD766;
+}
+.party-toast {
+  position: absolute;
+  right: 40px;
+  bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  will-change: transform;
+  animation: partyToast 6.3s ease-in-out 1 both;
+}
+.party-bubble {
+  margin-bottom: 8px;
+  padding: 10px 24px;
+  border-radius: 999px;
+  background: #0F1738;
+  color: #FFE9AE;
+  border: 3px solid #EDBF55;
+  font-family: var(--serif);
+  font-size: 32px;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+/* ================================================================
+   Display Settings: New Year's Theme & Fireworks Picker
+   ================================================================ */
+.sheet--display { width: 660px; }
+.display-section-label { margin: 20px 0 10px; }
+.festive-modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.festive-modes button {
+  min-height: 74px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--paper-2);
+  border: 2px solid transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 5px;
+  text-align: left;
+}
+.festive-modes button:active { opacity: .82; }
+.festive-modes button.is-on {
+  background: var(--ink);
+  color: var(--paper);
+}
+.festive-mode-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.festive-mode-top b { font-size: 20px; font-weight: 800; }
+.festive-modes small { font-size: 14px; opacity: .78; line-height: 1.2; }
+.festive-swatches { display: inline-flex; gap: 5px; flex: none; }
+.festive-swatches i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .55);
+}
+
+.party-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+.party-controls button {
+  min-height: 62px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--paper-2);
+  font-size: 16px;
+  font-weight: 800;
+  text-align: center;
+}
+.party-controls button.is-on {
+  background: var(--ink);
+  color: var(--paper);
+}
+.party-controls button:active { opacity: .82; }
