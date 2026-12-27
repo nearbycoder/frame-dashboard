@@ -31,7 +31,7 @@ function boot(storage) {
   context.App = context.window.App;
   vm.runInContext(art, context);
   vm.runInContext(party, context);
-  return { app: context.window.App, root, stage, meta, partyLayer, timers };
+  return { window: context.window, app: context.window.App, root, stage, meta, partyLayer, timers };
 }
 
 test('dark dashboard preference survives overlays and a new page boot', () => {
@@ -163,4 +163,35 @@ test('New Year\'s Eve counts down the last ten seconds and celebrates midnight o
   f.app.setMode('night');
   second(2027, 11, 31, 23, 59, 55);
   assert.equal(f.partyLayer.innerHTML, '');
+});
+
+test('automatic chimes play at most every four hours, across reloads, while tapping always plays', () => {
+  const values = new Map();
+  const storage = { getItem: k => values.get(k), setItem: (k, v) => values.set(k, v) };
+  let notes = 0;
+  const param = { setValueAtTime() {}, exponentialRampToValueAtTime() {} };
+  class AudioContext {
+    state = 'running'; currentTime = 0; destination = {};
+    createGain() { return { gain: param, connect() {} }; }
+    createOscillator() { return { frequency: param, connect() {}, start() { notes++; }, stop() {} }; }
+  }
+  const start = () => { const f = boot(storage); f.window.AudioContext = AudioContext; f.app.emit('ready'); return f; };
+  let f = start();
+  const autoShow = (...at) => {
+    f.app.now = () => new Date(...at);
+    notes = 0;
+    f.timers.filter(t => !t.cleared && t.ms !== 9000).at(-1).fn();
+    assert.ok(f.partyLayer.innerHTML);
+    return notes > 0;
+  };
+  assert.equal(autoShow(2026, 11, 27, 10, 0), true);
+  assert.equal(autoShow(2026, 11, 27, 10, 7), false);
+  notes = 0;
+  f.app.party.start('fireworks');
+  assert.ok(notes > 0);
+  f = start();
+  assert.equal(autoShow(2026, 11, 27, 13, 59), false);
+  assert.equal(autoShow(2026, 11, 27, 14, 0), true);
+  assert.equal(autoShow(2026, 11, 27, 22, 30), false); // Quiet hours
+  assert.equal(autoShow(2026, 11, 28, 7, 0), true);
 });

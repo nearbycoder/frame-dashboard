@@ -8,6 +8,7 @@
   var FIREWORKS_MS = 9000;
   var TOAST_MS = 6500;
   var MIDNIGHT_MS = 24000;
+  var CHIME_GAP_MS = 4 * 60 * 60 * 1000; // Automatic shows are silent in between.
 
   var timer = null;
   var activeTimer = null;
@@ -45,8 +46,16 @@
     [523.25, 1], [698.46, 1.5], [698.46, 0.5], [698.46, 1], [880, 1], [783.99, 1.5], [698.46, 0.5], [783.99, 1], [880, 1],
     [698.46, 1.5], [698.46, 0.5], [880, 1], [1046.5, 1], [1174.66, 3]
   ];
+  // Remembered across reloads so an update does not restart the four-hour wait.
+  var lastChime = 0;
+  try { lastChime = Number(localStorage.getItem('homehq.partyChimeAt')) || 0; } catch (_) {}
+  function chimeDue() {
+    var since = App.now() - lastChime;
+    return since < 0 || since >= CHIME_GAP_MS; // Negative: the clock was corrected backwards.
+  }
+  // Tapping to launch always plays and leaves the automatic schedule alone.
   function playChimes(manual) {
-    if (!soundEnabled || (!manual && isQuietTime())) return;
+    if (!soundEnabled || (!manual && (isQuietTime() || !chimeDue()))) return;
     var ctx = unlockAudio();
     if (!ctx || ctx.state === 'suspended') return;
     try {
@@ -67,6 +76,10 @@
         });
         at += len;
       });
+      if (!manual) {
+        lastChime = +App.now();
+        try { localStorage.setItem('homehq.partyChimeAt', String(lastChime)); } catch (_) {}
+      }
     } catch (_) {}
   }
 
